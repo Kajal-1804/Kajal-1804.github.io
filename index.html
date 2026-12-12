@@ -45,6 +45,9 @@ footer{height:36px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f1823;--win:#654c72;--paper:#2e2433;--ink:#f5e8f8;--soft:#47364f;--pink:#c9718a}}
 :root[data-theme=dark]{--bg:#1f1823;--win:#654c72;--paper:#2e2433;--ink:#f5e8f8;--soft:#47364f;--pink:#c9718a}
 body{background-image:linear-gradient(90deg,#a98bb822 50%,transparent 0)}h1{color:var(--pink)}.face{background:#cdb4db}.inv{background:repeating-linear-gradient(#b99ac9 0 16px,#a583b8 16px 32px)}.hp u:after{background:var(--pink)}.hp+.hp u:after{background:var(--win)}
+.ticker .said{width:fit-content;max-width:calc(100% - 24px);margin:10px auto 2px;padding:4px 20px;background:var(--pink);color:#24101a;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 #0003;font:700 1.2rem "Pixelify Sans",monospace}
+.ticker{padding:14px 0 12px}.ticker .row{-webkit-mask:none}.ticker .pill{margin:0 4px;padding:4px 14px;font:700 .85rem/1.4 Nunito,system-ui,sans-serif;border:1px solid var(--win);border-radius:6px;background:var(--paper)}.ticker .pill:hover,.ticker .pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ticker .said{margin:10px auto 0;padding:2px 12px;background:none;color:var(--ink);border:0;border-bottom:2px solid var(--pink);border-radius:0;box-shadow:none;font:700 .95rem Nunito,system-ui,sans-serif}
 </style>
 <div class="win">
 <nav class="tabs" role="tablist"><button role="tab" aria-selected="true">♥ About me</button><button role="tab" aria-selected="false">✿ Portfolio</button><button role="tab" aria-selected="false">✉ Contact</button></nav>
@@ -57,14 +60,13 @@ const q=s=>document.querySelectorAll(s),tabs=q('.tabs button'),secs=q('section')
 tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i==j);secs[j].hidden=i!=j});q('.url')[0].textContent='kajal.tiwari/'+['about','portfolio','contact'][i]});
 const el=q('.type')[0],w=['Software Developer','Web app builder','Automation enthusiast'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let n=0,c=0,d=1;(function type(){if(still){el.textContent=w[0];return}c+=d;el.textContent=w[n].slice(0,c);let t=d>0?90:40;if(c==w[n].length){d=-1;t=1500}else if(!c){d=1;n=(n+1)%w.length}setTimeout(type,t)})();
-for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';s.textContent='✦✿♡'[i%3];s.style.cssText=`left:${Math.random()*96}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;document.body.append(s)}
 q('.face')[0].onclick=()=>el.closest('h2').animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],300);
 
 const sl=q('.slot'),it=q('.item');sl.forEach((b,i)=>b.onclick=()=>sl.forEach((x,j)=>{x.setAttribute('aria-pressed',i==j);it[j].hidden=i!=j}));
 
 const use={'React':'Used in a customer messaging tool','Next.js':'Used in a customer messaging tool','WhatsApp API':'Powers the CRM’s messaging','Python':'Used to build HR apps for payroll and CV screening','FastAPI':'Used to build HR apps for payroll and CV screening','AWS':'Used for deployment and infrastructure','Power BI':'Used for business dashboards','Airtable':'Integrated into the company website','Mailchimp':'Integrated into the company website','Django':'In my web development toolbox','PostgreSQL':'In my database toolbox','Docker':'In my DevOps toolbox'};
 const tk=q('.ticker')[0],all=Object.keys(use);tk.removeAttribute('aria-hidden');tk.textContent='';
-const said=document.createElement('p');said.className='said';said.setAttribute('aria-live','polite');said.textContent='✨ Tap a skill to see where I use it';
+const said=document.createElement('p');said.className='said';said.setAttribute('aria-live','polite');said.textContent='Tap a skill to see where I use it';
 [all].forEach(list=>{const r=document.createElement('div');r.className='row';[0,1].forEach(k=>list.forEach((name,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=name;if(k){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}b.onclick=()=>{q('.pill').forEach(p=>p.classList.toggle('on',p.textContent==name));said.textContent=name+': '+use[name]};r.append(b)}));tk.append(r)});
 tk.append(said);
 </script>
